@@ -1,0 +1,20 @@
+
+services:
+  hermes:
+    image: nousresearch/hermes-agent:stable
+    restart: unless-stopped
+    command: ["gateway", "run"]
+
+    environment:
+      TZ: Asia/Tashkent
+      HERMES_UID: "10000"
+      HERMES_GID: "10000"
+
+    volumes:
+      - hermes-data:/opt/data
+
+    expose:
+      - "9120"
+
+volumes:
+  hermes-data:
